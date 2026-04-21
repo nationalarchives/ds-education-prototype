@@ -45,7 +45,7 @@
 <div class="tna-!--padding-vertical-m tna-background-accent-light">
   <div class="tna-container">
     <div class="tna-column tna-column--full">
-      <form action="/results-all" method="get">
+      <form action="/teaching-resources" method="get">
         {{ tnaSearchField({
           label: "Search",
           hint: "Find learning resources and taught sessions",
@@ -54,7 +54,6 @@
           id: "search",
           name: "q"
         }) }}
-        <!--
         {{ tnaRadios({
           label: "Type",
           headingSize: "s",
@@ -71,9 +70,9 @@
             }
           ],
           selected: "teaching-resources",
-          inline: true
+          inline: true,
+          formItemClasses: "tna-!--margin-top-s"
         }) }}
-        -->
         {{ tnaCheckboxes({
           label: "Key stage",
           headingSize: "s",
@@ -109,7 +108,7 @@
   </div>
 </div>
 <div class="tna-section">
-  <div class="tna-container">
+  <!-- <div class="tna-container">
     <div class="tna-column tna-column--full">
       <h2 class="tna-heading-l">Popular resources</h2>
     </div>
@@ -153,8 +152,8 @@
       }) }}
     </li>
     {% endfor -%}
-  </ul>
-  <div class="tna-container tna-!--margin-top-l">
+  </ul> -->
+  <div class="tna-container tna-!--margin-top-l-">
     <div class="tna-column tna-column--full">
       <h2 class="tna-heading-l">
         <a href="/teaching-resources">Teaching resources</a>

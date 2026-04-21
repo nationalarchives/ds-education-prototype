@@ -44,12 +44,24 @@
       {{ tnaSecondaryNavigation({
         title: "Types",
         headingLevel: 2,
-        items: [
+        _items: [
           {
             name: "All education resources",
             href: "/results-all",
             current: tabPage == '/results-all'
           },
+          {
+            name: "Teaching resources",
+            href: "/teaching-resources",
+            current: tabPage == '/teaching-resources'
+          },
+          {
+            name: "Education sessions",
+            href: "/education-sessions",
+            current: tabPage == '/education-sessions'
+          }
+        ],
+        items: [
           {
             name: "Teaching resources",
             href: "/teaching-resources",
