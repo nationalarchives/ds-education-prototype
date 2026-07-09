@@ -124,6 +124,39 @@
           inline: true
         }) }}
         {{ tnaCheckboxes({
+          label: "Location",
+          headingSize: "s",
+          id: "location",
+          name: "location",
+          items: [
+            {
+              text: "North East",
+              value: "north-east"
+            },
+            {
+              text: "South East",
+              value: "south-east"
+            },
+            {
+              text: "South West",
+              value: "south-west"
+            },
+            {
+              text: "Midlands",
+              value: "midlands"
+            },
+            {
+              text: "North West",
+              value: "north-west"
+            },
+            {
+              text: "At your school",
+              value: "at-your-school"
+            }
+          ],
+          inline: true
+        }) }}
+        {{ tnaCheckboxes({
           label: "Time periods",
           headingSize: "s",
           id: "time-periods",

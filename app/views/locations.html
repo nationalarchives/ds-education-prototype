@@ -1,0 +1,367 @@
+{%- extends "nationalarchives/templates/prototype-kit/_base.njk" -%}
+
+{%- from "nationalarchives/components/checkboxes/macro.njk" import tnaCheckboxes -%}
+
+{% set pageTitle = 'Locations logic' %}
+
+{% block content %}
+  <div class="tna-container tna-section">
+    <div class="tna-column tna-column--full">
+      <h1 class="tna-heading-xl">{{ pageTitle }}</h1>
+      <h2 class="tna-heading-l">Available locations</h2>
+      <p>A session <strong>has</strong> to meet at least one of these criteria:</p>
+      <ul class="tna-ul">
+        <li>At the National Archives</li>
+        <li>Online</li>
+        <li>South East, custom location</li>
+        <li>South West, custom location</li>
+        <li>North East, custom location</li>
+        <li>North West, custom location</li>
+        <li>Midlands, custom location</li>
+        <li>South East, at your school</li>
+        <li>South West, at your school</li>
+        <li>North East, at your school</li>
+        <li>North West, at your school</li>
+        <li>Midlands, at your school</li>
+      </ul>
+
+      <h2 class="tna-heading-l">Proposed checkboxes</h2>
+      <p>These checkboxes should allow users to select any combination of locations.</p>
+      {{ tnaCheckboxes({
+        label: "Location",
+        headingSize: "s",
+        id: "locations-1",
+        name: "location",
+        items: [
+          {
+            text: "At the National Archives",
+            value: "tna"
+          },
+          {
+            text: "Online/virtual",
+            value: "online"
+          },
+          {
+            text: "North East",
+            value: "north-east"
+          },
+          {
+            text: "South East",
+            value: "south-east"
+          },
+          {
+            text: "South West",
+            value: "south-west"
+          },
+          {
+            text: "Midlands",
+            value: "midlands"
+          },
+          {
+            text: "North West",
+            value: "north-west"
+          },
+          {
+            text: "At your school",
+            value: "at-your-school"
+          }
+        ],
+        small: true
+      }) }}
+      
+      <h2 class="tna-heading-l">Scenarios</h2>
+      
+      <div class="tna-container tna-container--nested tna-!--margin-top-l">
+        <div class="tna-column tna-column--width-2-3 tna-column--width-5-6-medium tna-column--full-small tna-column--full-tiny tna-!--margin-vertical-s">
+          <h3 class="tna-heading-m">Scenario 1 - no regions selected</h3>
+          <p>Only events at the National Archives are selected.</p>
+        </div>
+        <div class="tna-column tna-column--width-1-2">
+          {{ tnaCheckboxes({
+            label: "Location",
+            headingSize: "s",
+            id: "locations-scenario-1",
+            name: "location",
+            items: [
+              {
+                text: "At the National Archives",
+                value: "tna",
+                checked: true
+              },
+              {
+                text: "Online/virtual",
+                value: "online"
+              },
+              {
+                text: "North East",
+                value: "north-east"
+              },
+              {
+                text: "South East",
+                value: "south-east"
+              },
+              {
+                text: "South West",
+                value: "south-west"
+              },
+              {
+                text: "Midlands",
+                value: "midlands"
+              },
+              {
+                text: "North West",
+                value: "north-west"
+              },
+              {
+                text: "At your school",
+                value: "at-your-school"
+              }
+            ],
+            small: true
+          }) }}
+        </div>
+        <div class="tna-column tna-column--width-1-2">
+          <ul class="tna-ul tna-ul--plain">
+            <li>✅ At the National Archives</li>
+            <li>❌ Online</li>
+            <li>❌ South East, custom location</li>
+            <li>❌ South West, custom location</li>
+            <li>❌ North East, custom location</li>
+            <li>❌ North West, custom location</li>
+            <li>❌ Midlands, custom location</li>
+            <li>❌ South East, at your school</li>
+            <li>❌ South West, at your school</li>
+            <li>❌ North East, at your school</li>
+            <li>❌ North West, at your school</li>
+            <li>❌ Midlands, at your school</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tna-container tna-container--nested tna-!--margin-top-l">
+        <div class="tna-column tna-column--width-2-3 tna-column--width-5-6-medium tna-column--full-small tna-column--full-tiny tna-!--margin-vertical-s">
+          <h3 class="tna-heading-m">Scenario 2 - regions selected without specifying location type</h3>
+          <p>Events at the National Archives, the North East and the South West are selected, regardless of whether they are at your school or another location.</p>
+        </div>
+        <div class="tna-column tna-column--width-1-2">
+          {{ tnaCheckboxes({
+            label: "Location",
+            headingSize: "s",
+            id: "locations-scenario-2",
+            name: "location",
+            items: [
+              {
+                text: "At the National Archives",
+                value: "tna",
+                checked: true
+              },
+              {
+                text: "Online/virtual",
+                value: "online"
+              },
+              {
+                text: "North East",
+                value: "north-east",
+                checked: true
+              },
+              {
+                text: "South East",
+                value: "south-east"
+              },
+              {
+                text: "South West",
+                value: "south-west",
+                checked: true
+              },
+              {
+                text: "Midlands",
+                value: "midlands"
+              },
+              {
+                text: "North West",
+                value: "north-west"
+              },
+              {
+                text: "At your school",
+                value: "at-your-school"
+              }
+            ],
+            small: true
+          }) }}
+        </div>
+        <div class="tna-column tna-column--width-1-2">
+          <ul class="tna-ul tna-ul--plain">
+            <li>✅ At the National Archives</li>
+            <li>❌ Online</li>
+            <li>❌ South East, custom location</li>
+            <li>✅ South West, custom location</li>
+            <li>✅ North East, custom location</li>
+            <li>❌ North West, custom location</li>
+            <li>❌ Midlands, custom location</li>
+            <li>❌ South East, at your school</li>
+            <li>✅ South West, at your school</li>
+            <li>✅ North East, at your school</li>
+            <li>❌ North West, at your school</li>
+            <li>❌ Midlands, at your school</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tna-container tna-container--nested tna-!--margin-top-l">
+        <div class="tna-column tna-column--width-2-3 tna-column--width-5-6-medium tna-column--full-small tna-column--full-tiny tna-!--margin-vertical-s">
+          <h3 class="tna-heading-m">Scenario 3 - regions selected, filtered by location type (at your school)</h3>
+          <p>Events at the National Archives, the North East and the South West are shown, but only if they are at your school.</p>
+        </div>
+        <div class="tna-column tna-column--width-1-2">
+          {{ tnaCheckboxes({
+            label: "Location",
+            headingSize: "s",
+            id: "locations-scenario-3",
+            name: "location",
+            items: [
+              {
+                text: "At the National Archives",
+                value: "tna",
+                checked: true
+              },
+              {
+                text: "Online/virtual",
+                value: "online"
+              },
+              {
+                text: "North East",
+                value: "north-east",
+                checked: true
+              },
+              {
+                text: "South East",
+                value: "south-east"
+              },
+              {
+                text: "South West",
+                value: "south-west",
+                checked: true
+              },
+              {
+                text: "Midlands",
+                value: "midlands"
+              },
+              {
+                text: "North West",
+                value: "north-west"
+              },
+              {
+                text: "At your school",
+                value: "at-your-school",
+                checked: true
+              }
+            ],
+            small: true
+          }) }}
+        </div>
+        <div class="tna-column tna-column--width-1-2">
+          <ul class="tna-ul tna-ul--plain">
+            <li>✅ At the National Archives</li>
+            <li>❌ Online</li>
+            <li>❌ South East, custom location</li>
+            <li>❌ South West, custom location</li>
+            <li>❌ North East, custom location</li>
+            <li>❌ North West, custom location</li>
+            <li>❌ Midlands, custom location</li>
+            <li>❌ South East, at your school</li>
+            <li>✅ South West, at your school</li>
+            <li>✅ North East, at your school</li>
+            <li>❌ North West, at your school</li>
+            <li>❌ Midlands, at your school</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tna-container tna-container--nested tna-!--margin-top-l">
+        <div class="tna-column tna-column--width-2-3 tna-column--width-5-6-medium tna-column--full-small tna-column--full-tiny tna-!--margin-vertical-s">
+          <h3 class="tna-heading-m">Scenario 4 - location type selected (at your school) without any regions</h3>
+          <p>Events at the National Archives and any events that are at your school are shown, reagardless of region.</p>
+        </div>
+        <div class="tna-column tna-column--width-1-2">
+          {{ tnaCheckboxes({
+            label: "Location",
+            headingSize: "s",
+            id: "locations-scenario-4",
+            name: "location",
+            items: [
+              {
+                text: "At the National Archives",
+                value: "tna",
+                checked: true
+              },
+              {
+                text: "Online/virtual",
+                value: "online"
+              },
+              {
+                text: "North East",
+                value: "north-east"
+              },
+              {
+                text: "South East",
+                value: "south-east"
+              },
+              {
+                text: "South West",
+                value: "south-west"
+              },
+              {
+                text: "Midlands",
+                value: "midlands"
+              },
+              {
+                text: "North West",
+                value: "north-west"
+              },
+              {
+                text: "At your school",
+                value: "at-your-school",
+                checked: true
+              }
+            ],
+            small: true
+          }) }}
+        </div>
+        <div class="tna-column tna-column--width-1-2">
+          <ul class="tna-ul tna-ul--plain">
+            <li>✅ At the National Archives</li>
+            <li>❌ Online</li>
+            <li>❌ South East, custom location</li>
+            <li>❌ South West, custom location</li>
+            <li>❌ North East, custom location</li>
+            <li>❌ North West, custom location</li>
+            <li>❌ Midlands, custom location</li>
+            <li>✅ South East, at your school</li>
+            <li>✅ South West, at your school</li>
+            <li>✅ North East, at your school</li>
+            <li>✅ North West, at your school</li>
+            <li>✅ Midlands, at your school</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="tna-heading-l">Scenarios not covered</h2>
+      <p>These checkboxes do not allow the following combinations.</p>
+      <h3 class="tna-heading-m">Selecting a region (or multiple regions) without showing sessions at your school</h3>
+      <ul class="tna-ul tna-ul--plain">
+        <li>❌ At the National Archives</li>
+        <li>❌ Online</li>
+        <li>✅ South East, custom location</li>
+        <li>❌ South West, custom location</li>
+        <li>❌ North East, custom location</li>
+        <li>❌ North West, custom location</li>
+        <li>❌ Midlands, custom location</li>
+        <li>❌ South East, at your school</li>
+        <li>❌ South West, at your school</li>
+        <li>❌ North East, at your school</li>
+        <li>❌ North West, at your school</li>
+        <li>❌ Midlands, at your school</li>
+      </ul>
+    </div>
+  </div>
+{% endblock content %}
